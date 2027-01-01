@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 문의 | KSA</title>
+<meta name="description" content="프로젝트 문의 | KSA">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style id="theme">:root{--accent:#F0A946;--blue:#1950A0;--ink:#011C40}</style>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.nv{position:relative}
+.nv>a{border-bottom:2px solid transparent;white-space:nowrap;width:fit-content}
+.dd{visibility:hidden;transition:visibility .35s,clip-path .35s ease}
+.dd a{display:block;padding:7px 0;font-size:16px;font-weight:500;color:var(--ink);white-space:nowrap;transition:color .2s}
+.dd a:hover{color:var(--accent);font-weight:700}
+.nv:has(a:hover)>a{font-weight:800!important}
+/* 메뉴에 마우스를 대면 모든 하위 메뉴가 화면 너비로 함께 펼쳐진다 */
+@media(min-width:721px){
+nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,140px));gap:10px!important;flex:0 1 740px}
+.nv>.dd{position:absolute;left:0;top:calc(100% + 18px);padding:14px 0 16px;min-height:120px;clip-path:inset(-20px -100vw 100%)}
+.nv:first-child>.dd::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-100vw;width:200vw;background:#FFF;border-bottom:1px solid #D3DEEA}
+.nv>.dd::after{content:"";position:absolute;left:-10px;width:160px;bottom:100%;height:20px}
+nav:hover .dd{visibility:visible;clip-path:inset(-20px -100vw -1px)}
+nav:has(a:focus-visible) .dd{visibility:visible;clip-path:inset(-20px -100vw -1px)}
+}
+body[data-page=about] a[data-nav=about]{border-bottom-color:var(--accent)}
+body[data-page=curriculum] a[data-nav=curriculum]{border-bottom-color:var(--accent)}
+body[data-page=activities] a[data-nav=activities]{border-bottom-color:var(--accent)}
+body[data-page=recruiting] a[data-nav=recruit]{border-bottom-color:var(--accent)}
+body[data-page=inquiry] a[data-nav=inquiry]{border-bottom-color:var(--accent)}
+.ln span{display:inline-block;transition:transform .25s}
+.ln:hover span{transform:translateX(6px)}
+.card{transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(1,28,64,.16)}
+.ph{transition:transform .7s}
+.card:hover .ph{transform:scale(1.06)}
+.btn{transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.ot{color:transparent;-webkit-text-stroke:1.5px rgba(248,250,252,.4)}
+.otd{color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+.big{font-size:clamp(52px,9.5vw,144px);line-height:1.04;font-weight:800;letter-spacing:-0.02em;text-transform:uppercase;white-space:nowrap}
+.mq{display:flex;width:max-content;animation:mq 45s linear infinite}
+.mq.r{animation-name:mqr;animation-duration:55s}
+.mq span{padding-right:.5em}
+@keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes bob{50%{transform:translateY(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.05);opacity:.55}}
+.h1a{animation:up .9s .15s both}
+.h1b{animation:up .9s .35s both}
+.h1c{animation:up .9s .6s both}
+.h1d{animation:up .9s .8s both}
+.bob{animation:bob 1.8s ease-in-out infinite;display:inline-block}
+.ring1{animation:pulse 9s ease-in-out infinite}
+.ring2{animation:spin 70s linear infinite}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+img{max-width:100%}
+.pg{overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:720px){nav{gap:0 10px!important}nav>a,.nv>a{font-size:18px!important}.nv>.dd{display:none}.big{font-size:clamp(32px,10.4vw,64px)}}
+</style>
+<script id="form">
+/* 문의 양식. 왼쪽 안내의 이메일 주소로 보낼 메일을 만들어 줍니다. 편집 툴에서는 동작하지 않습니다. */
+{const form=()=>{
+  const f=document.querySelector('[data-inq]');if(!f)return;
+  const b=f.querySelector('button'),o=f.querySelector('[role=status]');
+  f.addEventListener('submit',e=>e.preventDefault());
+  b.addEventListener('click',()=>{
+    o.textContent='';if(!f.reportValidity())return;
+    const m=(document.querySelector('[data-mail]')?.textContent||'').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);
+    if(!m){o.textContent='아직 문의를 받을 이메일이 등록되지 않아 보낼 수 없습니다.';return}
+    const v=n=>f.elements[n].value.trim(),t=[['회사명','company'],['담당자 성함','name'],['직함','title'],['업무 이메일','email'],['문의사항','message']].map(([k,n])=>k+': '+v(n)).join('\r\n');
+    location.href='mailto:'+m[0]+'?subject='+encodeURIComponent('[프로젝트 문의] '+v('company'))+'&body='+encodeURIComponent(t);
+    o.textContent='메일 앱이 열리면 보내기를 눌러 주세요. 열리지 않으면 '+m[0]+'로 직접 보내 주세요.';
+  });
+};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',form):form()}
+</script>
+</head>
+<body data-page="inquiry">
+<div class="pg" style="font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color: var(--ink); background: #F8FAFC; line-height: 1.6">
+<div id="top" style="position: relative; overflow: hidden; background: linear-gradient(180deg, #000D24 0%, var(--ink) 100%); color: #F8FAFC">
+<div class="ring1" style="position: absolute; right: -10%; top: -18%; width: 760px; height: 760px; border-radius: 50%; border: 1px solid rgba(162,213,242,0.22)"></div>
+<div class="ring2" style="position: absolute; right: 4%; top: 6%; width: 480px; height: 480px; border-radius: 50%; border: 1px dashed rgba(240,169,70,0.35)"></div>
+<div data-shared="header" style="position: relative; z-index: 5">
+<div style="border-bottom: 1px solid rgba(162,213,242,0.18); font-size: 12px; color: #A2D5F2">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 8px; padding-bottom: 8px"><span style="font-size: 14px;">Kookmin Strategy Association</span><span style="font-size: 14px;">KR &nbsp;|&nbsp; EN &nbsp;&nbsp;·&nbsp;&nbsp; 문의</span></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html"><img src="images/ksa-logo.png" alt="KSA" style="height: 56px; display: block; margin-left: -15.5px"></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px"><div class="nv"><a data-nav="about" href="about.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">About Us</a><div class="dd"><a href="about.html#greeting">인사말</a><a href="about.html#learning">학습 방식</a><a href="about.html#alumni">알럼나이</a></div></div><div class="nv"><a data-nav="curriculum" href="curriculum.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">Curriculum</a><div class="dd"><a href="curriculum.html#weeks">주차별 구성</a><a href="curriculum.html#seminar">세미나</a><a href="curriculum.html#frameworks">다루는 프레임워크</a></div></div><div class="nv"><a data-nav="activities" href="activities.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">Activities</a><div class="dd"><a href="activities.html#team">팀 프로젝트</a><a href="activities.html#personal">개인 프로젝트</a></div></div><div class="nv"><a data-nav="recruit" href="recruiting.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">Recruiting</a><div class="dd"><a href="recruiting.html#qualifications">지원 자격</a><a href="recruiting.html#process">모집 일정</a><a href="recruiting.html#apply">지원 방법</a></div></div><div class="nv"><a data-nav="inquiry" href="inquiry.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500; color: var(--accent)">Contact Us</a><div class="dd"><a href="inquiry.html">문의하기</a><a href="activities.html#team">지난 팀 프로젝트</a></div></div></nav>
+</div>
+</div>
+
+<div style="max-width: 1280px; margin: 0px auto; padding: 40px 32px 0px; font-size: 19px; color: rgb(162, 213, 242);">홈 &nbsp;/&nbsp; 프로젝트 문의</div>
+<div style="margin-top: 16px"><div style="overflow: hidden"><div class="mq big ot "><span>CONTACT US</span><span>CONTACT US</span><span>CONTACT US</span><span>CONTACT US</span><span>CONTACT US</span><span>CONTACT US</span><span>CONTACT US</span><span>CONTACT US</span></div></div></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; padding-top: 8px; padding-bottom: 72px; position: relative; z-index: 1">
+<h1 class="h1b" style="margin: 0; font-size: 44px; line-height: 1.25; font-weight: 800">프로젝트 문의</h1>
+</div>
+</div>
+
+<div class="rv" id="inq" style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 96px">
+<h2 style="margin: 0 0 40px; font-size: 38px; line-height: 1.3; font-weight: 800">Contact Us</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 64px">
+<div style="flex: 1 1 320px">
+<p style="margin: 0 0 24px; color: #46505F">연락처와 함께 문의사항을 남겨 주시면 메일로 회신드리겠습니다.</p>
+<ul style="margin: 0 0 24px; padding-left: 24px; color: #46505F"><li style="margin-bottom: 8px">[프로젝트 진행 시기와 기간]</li><li>[방학 중 진행 여부]</li></ul>
+<p style="margin: 0 0 24px; color: #46505F">감사합니다.</p>
+<p data-mail="" style="margin: 0 0 32px; color: #46505F">이메일: [학회 이메일]</p>
+<a class="btn" href="activities.html#team" style="display: inline-block; border: 1px solid var(--ink); padding: 12px 24px; font-size: 15px; font-weight: 700">지난 팀 프로젝트 보기</a>
+</div>
+<form data-inq="" novalidate="" style="flex: 2 1 460px; min-width: 0">
+<label style="display: block; margin-bottom: 20px"><span style="font-size: 15px; color: #46505F">회사명</span> <span aria-hidden="true" style="color: #D9483B">•</span><input name="company" type="text" autocomplete="organization" required="" style="display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 11px 14px; border: 1px solid #B9CADB; border-radius: 0; background: #FFFFFF; color: var(--ink); font-family: inherit; font-size: 16px"></label>
+<label style="display: block; margin-bottom: 20px"><span style="font-size: 15px; color: #46505F">담당자 성함</span> <span aria-hidden="true" style="color: #D9483B">•</span><input name="name" type="text" autocomplete="name" required="" style="display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 11px 14px; border: 1px solid #B9CADB; border-radius: 0; background: #FFFFFF; color: var(--ink); font-family: inherit; font-size: 16px"></label>
+<label style="display: block; margin-bottom: 20px"><span style="font-size: 15px; color: #46505F">직함</span> <span aria-hidden="true" style="color: #D9483B">•</span><input name="title" type="text" autocomplete="organization-title" required="" style="display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 11px 14px; border: 1px solid #B9CADB; border-radius: 0; background: #FFFFFF; color: var(--ink); font-family: inherit; font-size: 16px"></label>
+<label style="display: block; margin-bottom: 20px"><span style="font-size: 15px; color: #46505F">업무 이메일</span> <span aria-hidden="true" style="color: #D9483B">•</span><input name="email" type="email" autocomplete="email" required="" style="display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 11px 14px; border: 1px solid #B9CADB; border-radius: 0; background: #FFFFFF; color: var(--ink); font-family: inherit; font-size: 16px"></label>
+<label style="display: block; margin-bottom: 20px"><span style="font-size: 15px; color: #46505F">문의사항을 간략히 적어주시면 메일로 연락드리겠습니다.</span> <span aria-hidden="true" style="color: #D9483B">•</span><textarea name="message" rows="4" required="" style="display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 11px 14px; border: 1px solid #B9CADB; border-radius: 0; background: #FFFFFF; color: var(--ink); font-family: inherit; font-size: 16px; resize: vertical"></textarea></label>
+<div style="text-align: center"><button type="button" class="btn" style="border: 0; background: var(--ink); color: #F8FAFC; padding: 13px 32px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">제출</button></div>
+<p role="status" style="margin: 16px 0 0; text-align: center; font-size: 15px; color: #46505F"></p>
+</form>
+</div>
+</div>
+
+<div data-shared="footer" style="background: #000D24; color: #F8FAFC">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; padding-top: 64px; padding-bottom: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--blue)">
+<div style="flex: 2 1 260px"><img src="images/ksa-logo.png" alt="KSA" style="height: 80px; display: block; margin-bottom: 6px; margin-left: calc(clamp(40px, 6vw, 80px) * 0.05 - 26.5px)"><p style="margin: 0px; font-size: 16px; color: rgb(201, 216, 234); padding-left: calc(clamp(40px, 6vw, 80px) * 0.05 - 1px)">Kookmin Strategy Association<br>[국민대학교 전략컨설팅학회]</p></div>
+<div style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">ABOUT</p><a href="about.html#greeting" style="display: block; padding: 4px 0px; font-size: 16px; color: rgb(201, 216, 234);">인사말</a><a href="about.html#learning" style="display: block; padding: 4px 0px; font-size: 16px; color: rgb(201, 216, 234);">학습 방식</a><a href="about.html#alumni" style="display: block; padding: 4px 0px; font-size: 16px; color: rgb(201, 216, 234);">Alumni</a></div><div style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">CURRICULUM</p><a href="curriculum.html#weeks" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">주차별 구성</a><a href="curriculum.html#seminar" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">세미나</a><a href="curriculum.html#frameworks" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">다루는 프레임워크</a></div><div style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">ACTIVITIES</p><a href="activities.html#team" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">팀 프로젝트</a><a href="activities.html#personal" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">개인 프로젝트</a></div><div id="contact" style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">CONTACT</p><a href="#" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">[이메일 주소]</a><a href="#" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">[@인스타그램]</a><a href="recruiting.html" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">모집 안내</a><a href="inquiry.html" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">프로젝트 문의</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; font-size: 13px; color: #A2D5F2"><span style="font-size: 17px;">© KSA. All rights reserved.</span><span style="font-size: 15px;"><a href="privacy.html">개인정보처리방침</a> &nbsp;·&nbsp; <a data-link="Instagram">Instagram</a></span></div>
+</div>
+</div>
+</div>
+</body>
+</html>

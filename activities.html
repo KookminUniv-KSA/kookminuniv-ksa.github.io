@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동 | KSA</title>
+<meta name="description" content="활동 | KSA">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style id="theme">:root{--accent:#F0A946;--blue:#1950A0;--ink:#011C40}</style>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.nv{position:relative}
+.nv>a{border-bottom:2px solid transparent;white-space:nowrap;width:fit-content}
+.dd{visibility:hidden;transition:visibility .35s,clip-path .35s ease}
+.dd a{display:block;padding:7px 0;font-size:16px;font-weight:500;color:var(--ink);white-space:nowrap;transition:color .2s}
+.dd a:hover{color:var(--accent);font-weight:700}
+.nv:has(a:hover)>a{font-weight:800!important}
+/* 메뉴에 마우스를 대면 모든 하위 메뉴가 화면 너비로 함께 펼쳐진다 */
+@media(min-width:721px){
+nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,140px));gap:10px!important;flex:0 1 740px}
+.nv>.dd{position:absolute;left:0;top:calc(100% + 18px);padding:14px 0 16px;min-height:120px;clip-path:inset(-20px -100vw 100%)}
+.nv:first-child>.dd::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-100vw;width:200vw;background:#FFF;border-bottom:1px solid #D3DEEA}
+.nv>.dd::after{content:"";position:absolute;left:-10px;width:160px;bottom:100%;height:20px}
+nav:hover .dd{visibility:visible;clip-path:inset(-20px -100vw -1px)}
+nav:has(a:focus-visible) .dd{visibility:visible;clip-path:inset(-20px -100vw -1px)}
+}
+body[data-page=about] a[data-nav=about]{border-bottom-color:var(--accent)}
+body[data-page=curriculum] a[data-nav=curriculum]{border-bottom-color:var(--accent)}
+body[data-page=activities] a[data-nav=activities]{border-bottom-color:var(--accent)}
+body[data-page=recruiting] a[data-nav=recruit]{border-bottom-color:var(--accent)}
+body[data-page=inquiry] a[data-nav=inquiry]{border-bottom-color:var(--accent)}
+.ln span{display:inline-block;transition:transform .25s}
+.ln:hover span{transform:translateX(6px)}
+.card{transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(1,28,64,.16)}
+.ph{transition:transform .7s}
+.card:hover .ph{transform:scale(1.06)}
+.btn{transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.ot{color:transparent;-webkit-text-stroke:1.5px rgba(248,250,252,.4)}
+.otd{color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+.big{font-size:clamp(52px,9.5vw,144px);line-height:1.04;font-weight:800;letter-spacing:-0.02em;text-transform:uppercase;white-space:nowrap}
+.mq{display:flex;width:max-content;animation:mq 45s linear infinite}
+.mq.r{animation-name:mqr;animation-duration:55s}
+.mq span{padding-right:.5em}
+@keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes bob{50%{transform:translateY(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.05);opacity:.55}}
+.h1a{animation:up .9s .15s both}
+.h1b{animation:up .9s .35s both}
+.h1c{animation:up .9s .6s both}
+.h1d{animation:up .9s .8s both}
+.bob{animation:bob 1.8s ease-in-out infinite;display:inline-block}
+.ring1{animation:pulse 9s ease-in-out infinite}
+.ring2{animation:spin 70s linear infinite}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+img{max-width:100%}
+.pg{overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:720px){nav{gap:0 10px!important}nav>a,.nv>a{font-size:18px!important}.nv>.dd{display:none}.big{font-size:clamp(32px,10.4vw,64px)}}
+@media(min-width:1181px){.pj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+/* 지난 프로젝트: 작은 카드, 누르면 그 자리에서 커진다 */
+.past{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:24px;margin-bottom:32px}
+.past>.card{margin:0!important}
+.past>.card.open{grid-column:1/-1}
+.past>.card:not(.open){display:block;cursor:pointer}
+.past>.card:not(.open) img{cursor:pointer!important}
+.past>.card:not(.open)>div:first-child>div:not(:first-child),.past>.card:not(.open)>div:nth-child(2)>:not(p:first-child,h3,.more){display:none!important}
+.past>.card:not(.open)>div:nth-child(2){padding:18px 20px 20px!important}
+.past>.card:not(.open)>div:nth-child(2)>p:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.past>.card:not(.open) h3{margin:0!important;font-size:18px!important}
+.more{margin:14px 0 0;padding:0;border:0;background:none;color:var(--blue);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.past>.open .more{margin-top:24px;padding:10px 22px;border:1px solid var(--ink);color:var(--ink)}
+@media(max-width:1180px){.past{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.past{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script id="zoom">
+/* 활동 사진을 누르면 크게 보기. 편집 툴에서는 동작하지 않습니다. */
+{const zoom=()=>{
+  const Q='.pj img,#personal .card img',box=document.createElement('dialog'),big=document.createElement('img'),x=document.createElement('button');
+  box.style.cssText='border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(0,13,36,.94);cursor:zoom-out';
+  big.style.cssText='position:absolute;inset:0;margin:auto;width:min(94vw,160vh);max-height:90vh;object-fit:contain';
+  x.type='button';x.textContent='닫기';x.style.cssText='position:absolute;top:14px;right:14px;padding:10px 18px;border:0;background:#F8FAFC;color:#011C40;font:700 15px/1.3 sans-serif;cursor:pointer';
+  box.append(big,x);document.body.append(box);
+  /* 지난 프로젝트의 작은 카드: 누르면 그 자리에서 커지고, '접기'를 누르면 작아진다 */
+  const shut=e=>{const c=e.closest('.past>.card');return c&&!c.classList.contains('open')?c:null};
+  const turn=(c,on)=>{c.classList.toggle('open',on);const b=c.querySelector('.more');b.textContent=on?'접기 −':'자세히 보기 +';b.setAttribute('aria-expanded',on);for(const i of c.querySelectorAll('img'))i.tabIndex=on?0:-1;
+    const r=c.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const open=i=>{big.src=i.currentSrc||i.src;big.alt=i.alt;box.setAttribute('aria-label',i.alt||'사진 크게 보기');box.showModal()};
+  for(const i of document.querySelectorAll(Q)){i.tabIndex=0;i.setAttribute('role','button');i.style.cursor='zoom-in'}
+  for(const c of document.querySelectorAll('.past>.card')){const b=document.createElement('button');b.type='button';b.className='more';b.textContent='자세히 보기 +';b.setAttribute('aria-expanded','false');(c.children[1]||c).append(b);for(const i of c.querySelectorAll('img'))i.tabIndex=-1}
+  document.addEventListener('click',e=>{if(box.open)return box.close();const m=e.target.closest('.more'),s=shut(e.target);if(m&&!s)return turn(m.closest('.card'),false);if(s)return turn(s,true);if(e.target.matches(Q))open(e.target)});
+  document.addEventListener('keydown',e=>{if(box.open){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();box.close()}}else if((e.key==='Enter'||e.key===' ')&&e.target.matches(Q)){e.preventDefault();open(e.target)}});
+};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',zoom):zoom()}
+</script>
+</head>
+<body data-page="activities">
+<div class="pg" style="font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color: var(--ink); background: #F8FAFC; line-height: 1.6">
+<div id="top" style="position: relative; overflow: hidden; background: linear-gradient(180deg, #000D24 0%, var(--ink) 100%); color: #F8FAFC">
+<div class="ring1" style="position: absolute; right: -10%; top: -18%; width: 760px; height: 760px; border-radius: 50%; border: 1px solid rgba(162,213,242,0.22)"></div>
+<div class="ring2" style="position: absolute; right: 4%; top: 6%; width: 480px; height: 480px; border-radius: 50%; border: 1px dashed rgba(240,169,70,0.35)"></div>
+<div data-shared="header" style="position: relative; z-index: 5">
+<div style="border-bottom: 1px solid rgba(162,213,242,0.18); font-size: 12px; color: #A2D5F2">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 8px; padding-bottom: 8px"><span style="font-size: 14px;">Kookmin Strategy Association</span><span style="font-size: 14px;">KR &nbsp;|&nbsp; EN &nbsp;&nbsp;·&nbsp;&nbsp; 문의</span></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html"><img src="images/ksa-logo.png" alt="KSA" style="height: 56px; display: block; margin-left: -15.5px"></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px"><div class="nv"><a data-nav="about" href="about.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">About Us</a><div class="dd"><a href="about.html#greeting">인사말</a><a href="about.html#learning">학습 방식</a><a href="about.html#alumni">알럼나이</a></div></div><div class="nv"><a data-nav="curriculum" href="curriculum.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">Curriculum</a><div class="dd"><a href="curriculum.html#weeks">주차별 구성</a><a href="curriculum.html#seminar">세미나</a><a href="curriculum.html#frameworks">다루는 프레임워크</a></div></div><div class="nv"><a data-nav="activities" href="activities.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">Activities</a><div class="dd"><a href="activities.html#team">팀 프로젝트</a><a href="activities.html#personal">개인 프로젝트</a></div></div><div class="nv"><a data-nav="recruit" href="recruiting.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500;">Recruiting</a><div class="dd"><a href="recruiting.html#qualifications">지원 자격</a><a href="recruiting.html#process">모집 일정</a><a href="recruiting.html#apply">지원 방법</a></div></div><div class="nv"><a data-nav="inquiry" href="inquiry.html" style="display: block; padding: 10px 0; font-size: 22px; font-weight: 500; color: var(--accent)">Contact Us</a><div class="dd"><a href="inquiry.html">문의하기</a><a href="activities.html#team">지난 팀 프로젝트</a></div></div></nav>
+</div>
+</div>
+
+<div style="max-width: 1280px; margin: 0px auto; padding: 40px 32px 0px; font-size: 19px; color: rgb(162, 213, 242);">홈 &nbsp;/&nbsp; 활동</div>
+<div style="margin-top: 16px"><div style="overflow: hidden"><div class="mq big ot "><span>ACTIVITIES</span><span>ACTIVITIES</span><span>ACTIVITIES</span><span>ACTIVITIES</span><span>ACTIVITIES</span><span>ACTIVITIES</span><span>ACTIVITIES</span><span>ACTIVITIES</span></div></div></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; padding-top: 8px; padding-bottom: 72px; position: relative; z-index: 1">
+<h1 class="h1b" style="margin: 0; font-size: 44px; line-height: 1.25; font-weight: 800">활동</h1>
+<p class="h1c" style="margin: 16px 0 0; color: #C9D8EA; max-width: 620px">팀 프로젝트와 개인 프로젝트로 구성된 KSA의 활동 기록입니다.</p>
+</div>
+</div>
+
+<div class="rv" id="tabs" style="background: #F8FAFC; border-bottom: 1px solid #D3DEEA"><div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; padding-bottom: 24px"><a class="btn" href="#team" style="background: var(--ink); color: #F8FAFC; padding: 10px 22px; font-size: 14px; font-weight: 700">팀 프로젝트</a><a class="btn" href="#personal" style="border: 1px solid var(--ink); padding: 10px 22px; font-size: 14px; font-weight: 700">개인 프로젝트</a></div></div>
+
+<div class="rv" id="team" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; padding-top: 80px; padding-bottom: 56px"><div style="margin-bottom: 40px"><p style="margin: 0px 0px 10px; font-size: 18px; letter-spacing: 0.1em; color: var(--blue); font-weight: 500;">team project</p><h2 style="margin: 0 0 12px; font-size: 38px; line-height: 1.3; font-weight: 800">팀 프로젝트</h2><p style="margin: 0; color: #46505F; max-width: 680px">팀 단위로 실제 기업의 이슈를 분석하고 전략을 제안한 케이스 스터디입니다.</p></div><div class="card pj" style="background: #FFFFFF; border: 1px solid #D3DEEA; margin-bottom: 32px"><div><div style="overflow: hidden; background: var(--ink)"><img class="ph" src="images/case-02-cj.jpg" alt="CJ제일제당 × 쿠팡: 유통 플랫폼 협상력 강화 전략 보고서 표지" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px"><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 1]</div><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 2]</div></div></div><div style="padding: 32px 36px"><p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--blue)">CASE STUDY 02 · 2026.10 · 김민준·박세영·박완서·전성환 · 공개자료 기반 자체 연구</p><h3 style="margin: 0 0 20px; font-size: 26px; line-height: 1.4; font-weight: 800">CJ제일제당 × 쿠팡: 유통 플랫폼 협상력 강화 전략</h3><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">Key Question</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">[물류/유통 전략] CJ제일제당의 외부 유통 플랫폼 사용 전략</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">문제 재정의</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 700">계약 조건의 문제가 아니라, 쿠팡 밖에서 팔 수 있는 힘의 문제</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">전략 제안</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">CJ더마켓을 확대해 쿠팡 외 판매 기반을 키우고 협상력을 확보</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">근거</p><ol style="margin: 0 0 24px; padding-left: 20px; font-size: 15px; color: #46505F"><li style="margin: 0 0 4px">쿠팡의 마진 구조: 이익률이 낮아 납품 조건 협상 압력이 커지기 쉬움</li><li style="margin: 0 0 4px">온라인 식품 유통: 쿠팡으로 수요가 모여 거래 중단은 협상 카드가 되기 어려움</li><li style="margin: 0 0 4px">CJ더마켓: 고객을 직접 확보해 쿠팡 외 판매 창구로 키울 수 있음</li></ol><div style="display: flex; flex-wrap: wrap; gap: 12px 28px"><a class="ln" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">보고서 보기 <span>→</span></a><a class="ln" href="inquiry.html" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">유사 과제 문의 <span>→</span></a></div></div></div><div class="card pj" style="background: #FFFFFF; border: 1px solid #D3DEEA; margin-bottom: 32px"><div><div style="overflow: hidden; background: var(--ink)"><img class="ph" src="images/case-01-beer.jpg" alt="국내 맥주산업: 하이트진로 켈리(Kelly) 재포지셔닝 전략 보고서 표지" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px"><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 1]</div><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 2]</div></div></div><div style="padding: 32px 36px"><p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--blue)">CASE STUDY 01 · 2026.09 · 김민준·박세영·박완서·전성환 · 공개자료 기반 자체 연구</p><h3 style="margin: 0 0 20px; font-size: 26px; line-height: 1.4; font-weight: 800">국내 맥주산업: 하이트진로 켈리(Kelly) 재포지셔닝 전략</h3><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">Key Question</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">[브랜드 전략] 하이트진로 켈리의 판매량 확대 전략</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">문제 재정의</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 700">제품력의 문제가 아니라, 테라와 역할이 겹치는 포지셔닝의 문제</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">전략 제안</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">켈리를 경험형 프리미엄으로 재포지셔닝해 테라와 역할을 분리</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">근거</p><ol style="margin: 0 0 24px; padding-left: 20px; font-size: 15px; color: #46505F"><li style="margin: 0 0 4px">가격: 켈리와 테라의 가격대가 겹쳐 프리미엄으로 구분되지 않음</li><li style="margin: 0 0 4px">유통: 같은 채널에서 함께 팔려 두 브랜드가 서로의 판매를 잠식</li><li style="margin: 0 0 4px">포지셔닝: 소비자가 켈리를 따로 선택할 이유가 뚜렷하지 않음</li></ol><div style="display: flex; flex-wrap: wrap; gap: 12px 28px"><a class="ln" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">보고서 보기 <span>→</span></a><a class="ln" href="inquiry.html" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">유사 과제 문의 <span>→</span></a></div></div></div><p style="margin: 0; font-size: 13px; color: #46505F">※ 공개된 자료를 바탕으로 한 학습용 분석이며, 해당 기업과 무관합니다.</p></div>
+
+<div class="rv" id="personal" style="background: #EBF3FA"><div style="max-width: 1280px; margin: 0px auto; padding: 80px 32px 56px;"><div style="margin-bottom: 40px"><p style="margin: 0px 0px 10px; font-size: 18px; letter-spacing: 0.1em; color: var(--blue); font-weight: 500;">personal project</p><h2 style="margin: 0 0 12px; font-size: 38px; line-height: 1.3; font-weight: 800">개인 프로젝트</h2><p style="margin: 0; color: #46505F; max-width: 680px">[회원이 개인 주제를 정해 수행한 분석·연구 활동을 소개합니다.]</p></div><div class="card pj" style="background: #FFFFFF; border: 1px solid #D3DEEA; margin-bottom: 32px"><div><div style="overflow: hidden; background: var(--ink)"><div class="ph" data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0A2A57 0%, var(--blue) 100%); display: flex; align-items: center; justify-content: center; color: #A2D5F2; font-size: 14px">[이미지]</div></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px"><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 1]</div><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 2]</div></div></div><div style="padding: 32px 36px"><p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--blue)">PERSONAL PROJECT · [00기] · [YYYY.MM]</p><h3 style="margin: 0 0 20px; font-size: 26px; line-height: 1.4; font-weight: 800">[개인 프로젝트 제목 1]</h3><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">Key Question</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">[핵심 질문]</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">문제 재정의</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 700">[문제를 어떻게 다시 정의했는지]</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">전략 제안</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">[제안한 전략]</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">근거</p><ol style="margin: 0 0 24px; padding-left: 20px; font-size: 15px; color: #46505F"><li style="margin: 0 0 4px">[근거 1]</li><li style="margin: 0 0 4px">[근거 2]</li><li style="margin: 0 0 4px">[근거 3]</li></ol><div style="display: flex; flex-wrap: wrap; gap: 12px 28px"><a class="ln" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">보고서 보기 <span>→</span></a><a class="ln" href="inquiry.html" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">유사 과제 문의 <span>→</span></a></div></div></div><div class="card pj" style="background: #FFFFFF; border: 1px solid #D3DEEA; margin-bottom: 32px"><div><div style="overflow: hidden; background: var(--ink)"><div class="ph" data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0A2A57 0%, var(--blue) 100%); display: flex; align-items: center; justify-content: center; color: #A2D5F2; font-size: 14px">[이미지]</div></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px"><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 1]</div><div data-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #DCE8F3; display: flex; align-items: center; justify-content: center; color: #46505F; font-size: 14px">[본문 장표 2]</div></div></div><div style="padding: 32px 36px"><p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--blue)">PERSONAL PROJECT · [00기] · [YYYY.MM]</p><h3 style="margin: 0 0 20px; font-size: 26px; line-height: 1.4; font-weight: 800">[개인 프로젝트 제목 2]</h3><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">Key Question</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">[핵심 질문]</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">문제 재정의</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 700">[문제를 어떻게 다시 정의했는지]</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">전략 제안</p><p style="margin: 0 0 16px; font-size: 16px; font-weight: 400">[제안한 전략]</p><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--blue)">근거</p><ol style="margin: 0 0 24px; padding-left: 20px; font-size: 15px; color: #46505F"><li style="margin: 0 0 4px">[근거 1]</li><li style="margin: 0 0 4px">[근거 2]</li><li style="margin: 0 0 4px">[근거 3]</li></ol><div style="display: flex; flex-wrap: wrap; gap: 12px 28px"><a class="ln" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">보고서 보기 <span>→</span></a><a class="ln" href="inquiry.html" style="font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px">유사 과제 문의 <span>→</span></a></div></div></div></div></div>
+
+<div data-shared="footer" style="background: #000D24; color: #F8FAFC">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; padding-top: 64px; padding-bottom: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--blue)">
+<div style="flex: 2 1 260px"><img src="images/ksa-logo.png" alt="KSA" style="height: 80px; display: block; margin-bottom: 6px; margin-left: calc(clamp(40px, 6vw, 80px) * 0.05 - 26.5px)"><p style="margin: 0px; font-size: 16px; color: rgb(201, 216, 234); padding-left: calc(clamp(40px, 6vw, 80px) * 0.05 - 1px)">Kookmin Strategy Association<br>[국민대학교 전략컨설팅학회]</p></div>
+<div style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">ABOUT</p><a href="about.html#greeting" style="display: block; padding: 4px 0px; font-size: 16px; color: rgb(201, 216, 234);">인사말</a><a href="about.html#learning" style="display: block; padding: 4px 0px; font-size: 16px; color: rgb(201, 216, 234);">학습 방식</a><a href="about.html#alumni" style="display: block; padding: 4px 0px; font-size: 16px; color: rgb(201, 216, 234);">Alumni</a></div><div style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">CURRICULUM</p><a href="curriculum.html#weeks" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">주차별 구성</a><a href="curriculum.html#seminar" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">세미나</a><a href="curriculum.html#frameworks" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">다루는 프레임워크</a></div><div style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">ACTIVITIES</p><a href="activities.html#team" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">팀 프로젝트</a><a href="activities.html#personal" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">개인 프로젝트</a></div><div id="contact" style="flex: 1 1 180px"><p style="margin: 0px 0px 14px; font-size: 17px; font-weight: 700; color: rgb(162, 213, 242); letter-spacing: 0.08em;">CONTACT</p><a href="#" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">[이메일 주소]</a><a href="#" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">[@인스타그램]</a><a href="recruiting.html" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">모집 안내</a><a href="inquiry.html" style="display: block; padding: 4px 0; font-size: 14px; color: #C9D8EA">프로젝트 문의</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; font-size: 13px; color: #A2D5F2"><span style="font-size: 17px;">© KSA. All rights reserved.</span><span style="font-size: 15px;"><a href="privacy.html">개인정보처리방침</a> &nbsp;·&nbsp; <a data-link="Instagram">Instagram</a></span></div>
+</div>
+</div>
+</div>
+</body>
+</html>
